@@ -1,0 +1,140 @@
+# Magic Static
+
+[![Tests](https://github.com/EdroSoli/magic-static/actions/workflows/tests.yml/badge.svg)](https://github.com/EdroSoli/magic-static/actions/workflows/tests.yml)
+
+**For anyone who needs to know if a bridge or a machine part will hold.**
+
+![The home screen of Magic Static with its thirteen tools](assets/home.png)
+
+**Status:** Working software.
+
+**Built with:** Python, PySide6, NumPy, SciPy, Matplotlib
+
+**My role:** This is my own project. I had the idea, designed it, built it and tested it.
+
+Put a load on a bridge, a beam or a machine part. Magic Static shows where the forces go, and then what breaks first.
+
+## What you can do
+
+- Find the forces in a bridge, or in your own truss
+- See how much a beam bends
+- Check for buckling, cracks and fatigue
+- Check press fits and welds
+- See the formula behind every result
+
+## Start it
+
+You need Python 3.12 or newer. On Windows:
+
+```
+git clone https://github.com/EdroSoli/magic-static.git
+cd magic-static/code
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+## The tools
+
+| Tool | Use it to |
+|---|---|
+| [Bridge truss](assets/worked-examples.md#bridge-truss) | Size a Pratt, Howe or Warren bridge truss under a deck load and see which members pull and which push. |
+| [Custom truss](assets/worked-examples.md#custom-truss) | Describe any plane truss line by line. Statically indeterminate trusses work too. |
+| [Beam](assets/worked-examples.md#beam) | Reactions, shear, moment and deflection for four common supports. |
+| [Momentum and impact](assets/worked-examples.md#momentum-and-impact) | Two bodies collide on a line. Find speeds, impulse and lost energy. |
+| [Projectile with drag](assets/worked-examples.md#projectile-with-drag) | Compare the textbook parabola with a flight that includes air resistance. |
+| [Block on an incline](assets/worked-examples.md#block-on-an-incline) | Static and kinetic friction with a force along the slope. |
+| [Vibration, one mass](assets/worked-examples.md#vibration-one-mass) | Free and forced response of a mass, spring and damper. |
+| [Column buckling](assets/worked-examples.md#column-buckling) | Find whether a column buckles or yields first, with or without an off-centre load. |
+| [Crack growth life](assets/worked-examples.md#crack-growth-life) | Critical crack size, leak-before-break and remaining life with the Paris law. |
+| [Notch fatigue and Miner](assets/worked-examples.md#notch-fatigue-and-miner) | Life of a notched part under a sequence of load blocks. |
+| [Multiaxial fatigue, Sines](assets/worked-examples.md#multiaxial-fatigue-sines) | Infinite-life check for a three-axis stress state. |
+| [Press fit](assets/worked-examples.md#press-fit) | Torque capacity and stresses of a hub shrunk on a shaft. |
+| [Fillet weld](assets/worked-examples.md#fillet-weld) | Two parallel fillet welds under tension, shear and in-plane bending. |
+
+## How I checked it
+
+45 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
+
+To run the tests yourself:
+
+```
+pytest
+```
+
+## What is missing
+
+It is for flat structures with small movements, and it does not add the weight of the structure itself. The weld check follows an older Italian method, not Eurocode 3.
+
+This is a learning tool. Do not use it as the only check of a real structure or machine.
+
+<details>
+<summary><b>More details</b></summary>
+
+### How it works
+
+- Trusses use the direct stiffness method, so statically indeterminate structures work as well as textbook ones.
+- You can describe your own truss line by line: nodes, members, supports, loads. The app refuses a mechanism and says why.
+- Beams use Euler-Bernoulli finite elements for deflection, and equilibrium for shear and moment.
+- Column buckling compares Euler, yield and the secant formula. Crack growth integrates the Paris law and checks leak-before-break.
+- Fatigue handles load blocks with Goodman mean stress and Miner damage. Press fits are checked for slip and for stress.
+
+### Describe your own truss
+
+```
+node A 0 0          # name, x, y in metres
+node B 4 0
+node C 2 3
+member A B
+member B C
+member A C
+support A pin       # pin, rollerx (rolls along x) or rollery (rolls along y)
+support B rollerx
+load C 0 -20        # node, Fx, Fy in kN
+```
+
+### Tests in detail
+
+Truss forces are compared with the method of joints and the method of sections, beams with standard formulas, and impacts with momentum and energy conservation. Closed-form crack life is compared with numerical integration, and press-fit pressure with the solid-shaft formula.
+
+### Limits in detail
+
+Linear elastic, small deflections, plane structures, no self-weight. You carry forces from one tool to the next by hand. The weld check follows the old Italian CNR 10011 method, not Eurocode 3.
+
+### Files
+
+| Path | Contents |
+|---|---|
+| `code/statics.py` | bridge truss, custom truss and beam |
+| `code/dynamics.py` | impact, projectile, incline and vibration |
+| `code/failure.py` | buckling, cracks, fatigue, press fit and weld |
+| `code/calcsheet/` | shared inputs, checks, reports and window |
+| `code/tests/` | tests |
+| `assets/` | screenshots and worked examples |
+
+### References
+
+- Direct stiffness method
+- Hibbeler, Structural Analysis
+- Euler-Bernoulli beam theory
+- Hibbeler, Mechanics of Materials
+- Hibbeler, Engineering Mechanics: Dynamics, impulse and momentum
+- Newton's second law with quadratic drag
+- Coulomb friction
+- Linear vibration of one-degree-of-freedom systems
+- Euler and secant column formulas
+- Linear elastic fracture mechanics
+- Dowling, Mechanical Behavior of Materials
+- Basquin, Goodman and Palmgren-Miner
+- Sines criterion
+- Lamé thick-cylinder theory
+- UNI CNR 10011 allowable-stress method (historical)
+
+</details>
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+Made by [Abdallah Soliman](https://edrosoli.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
