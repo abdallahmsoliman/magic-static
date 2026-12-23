@@ -22,6 +22,7 @@ Put a load on a bridge, a beam or a machine part. Magic Static shows where the f
 - Paste real stresses from a sensor, and get the life of the part
 - Check press fits and welds
 - See the formula behind every result
+- Use it in English or in Arabic
 
 ## Start it
 
@@ -66,7 +67,7 @@ The idea, the design and the rest of the code are mine.
 
 ## How I checked it
 
-52 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
+81 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
 
 To run the tests yourself:
 
@@ -121,6 +122,7 @@ Linear elastic, small deflections, plane structures, no self-weight. You carry f
 | `code/statics.py` | bridge truss, custom truss and beam |
 | `code/dynamics.py` | impact, projectile, incline and vibration |
 | `code/failure.py` | buckling, cracks, fatigue, press fit and weld |
+| `code/arabic.py` | the Arabic words |
 | `code/calcsheet/` | shared inputs, checks, reports and window |
 | `code/tests/` | tests |
 | `assets/` | screenshots and worked examples |
@@ -144,6 +146,22 @@ Linear elastic, small deflections, plane structures, no self-weight. You carry f
 - UNI CNR 10011 allowable-stress method (historical)
 
 </details>
+
+<div dir="rtl">
+
+## بالعربية
+
+ضع حملًا على جسر أو كمرة أو جزء آلة. يعرض Magic Static أين تذهب القوى، ثم ما الذي ينكسر أولًا.
+
+- أوجد القوى في جسر أو في جمالونك الخاص
+- انظر كم تنحني الكمرة
+- افحص الانبعاج والشروخ والكلال
+- ألصق إجهادات حقيقية من حساس واحصل على عمر القطعة
+- افحص التركيب بالضغط واللحام
+- شاهد المعادلة وراء كل نتيجة
+- استخدمه بالإنجليزية أو بالعربية
+
+</div>
 
 ## License
 
