@@ -21,28 +21,30 @@ Size a Pratt, Howe or Warren bridge truss under a deck load and see which member
 | Member area A | 60 cm² |
 | Weak-axis inertia I | 2000 cm⁴ |
 | Allowable stress | 160 MPa |
+| Density, for the own weight | 7850 kg/m³ |
 
 ### Calculation
 
 | Quantity | Formula | Result |
 |---|---|---|
 | Static indeterminacy | m + r − 2j | 0 (determinate) |
-| Reaction at B0 | R = K·u − F | (0, 240) kN |
-| Reaction at B6 | R = K·u − F | (0, 240) kN |
-| Largest tension, B2-B3 | N = (EA/L)·ΔL | 320 kN |
-| Largest compression, T2-T3 | N = (EA/L)·ΔL | -360 kN |
-| Largest stress | σ = \|N\| / A | 60 MPa |
-| Lowest buckling factor, B0-T1 | π²EI / (L²·\|N\|) | 4.5799 |
-| Largest displacement, node B3 | K·u = F | 12.335 mm |
+| Own weight of the truss | Σ ρ·A·L·g | 43.391 kN |
+| Reaction at B0 | R = K·u − F | (0, 261.7) kN |
+| Reaction at B6 | R = K·u − F | (0, 261.7) kN |
+| Largest tension, B2-B3 | N = (EA/L)·ΔL | 351.7 kN |
+| Largest compression, T3-T4 | N = (EA/L)·ΔL | -395.78 kN |
+| Largest stress | σ = \|N\| / A | 65.963 MPa |
+| Lowest buckling factor, T5-B6 | π²EI / (L²·\|N\|) | 4.1737 |
+| Largest displacement, node T3 | K·u = F | 13.578 mm |
 
 ### Checks
 
-- **PASS** Member strength: 60.0 MPa against 160 MPa allowable
-- **PASS** Member buckling: lowest load factor 4.58 (pinned ends, no safety factor)
+- **PASS** Member strength: 66.0 MPa against 160 MPa allowable
+- **PASS** Member buckling: lowest load factor 4.17 (pinned ends, no safety factor)
 
 ### Assumptions and notes
 
-- The dotted outline is the deflected shape, scaled up. Pin-jointed, linear elastic members of one section. Self-weight is not added automatically.
+- The dotted outline is the deflected shape, scaled up. Pin-jointed, linear elastic members of one section. The own weight is put on the nodes. Write 0 as the density to leave it out.
 
 Reference: Direct stiffness method; Hibbeler, Structural Analysis.
 
@@ -61,28 +63,30 @@ Describe any plane truss line by line. Statically indeterminate trusses work too
 | Member area A | 60 cm² |
 | Weak-axis inertia I | 2000 cm⁴ |
 | Allowable stress | 160 MPa |
+| Density, for the own weight | 7850 kg/m³ |
 
 ### Calculation
 
 | Quantity | Formula | Result |
 |---|---|---|
 | Static indeterminacy | m + r − 2j | 0 (determinate) |
-| Reaction at A | R = K·u − F | (-10, 26.25) kN |
-| Reaction at C | R = K·u − F | (0, 33.75) kN |
-| Largest tension, B-E | N = (EA/L)·ΔL | 40.562 kN |
-| Largest compression, D-E | N = (EA/L)·ΔL | -45 kN |
-| Largest stress | σ = \|N\| / A | 7.5 MPa |
-| Lowest buckling factor, D-E | π²EI / (L²·\|N\|) | 57.573 |
-| Largest displacement, node B | K·u = F | 0.40565 mm |
+| Own weight of the truss | Σ ρ·A·L·g | 12.204 kN |
+| Reaction at A | R = K·u − F | (-10, 32.35) kN |
+| Reaction at C | R = K·u − F | (0, 39.85) kN |
+| Largest tension, B-E | N = (EA/L)·ΔL | 42.673 kN |
+| Largest compression, D-E | N = (EA/L)·ΔL | -49.068 kN |
+| Largest stress | σ = \|N\| / A | 8.178 MPa |
+| Lowest buckling factor, D-E | π²EI / (L²·\|N\|) | 52.8 |
+| Largest displacement, node B | K·u = F | 0.44666 mm |
 
 ### Checks
 
-- **PASS** Member strength: 7.5 MPa against 160 MPa allowable
-- **PASS** Member buckling: lowest load factor 57.57 (pinned ends, no safety factor)
+- **PASS** Member strength: 8.2 MPa against 160 MPa allowable
+- **PASS** Member buckling: lowest load factor 52.80 (pinned ends, no safety factor)
 
 ### Assumptions and notes
 
-- The dotted outline is the deflected shape, scaled up. Pin-jointed, linear elastic members of one section. Self-weight is not added automatically.
+- The dotted outline is the deflected shape, scaled up. Pin-jointed, linear elastic members of one section. The own weight is put on the nodes. Write 0 as the density to leave it out.
 
 Reference: Direct stiffness method; Hibbeler, Structural Analysis.
 
@@ -101,6 +105,7 @@ Reactions, shear, moment and deflection for four common supports.
 | Point load, downward | 20 kN |
 | Point load position | 2 m |
 | Distributed load, downward | 5 kN/m |
+| Own weight of the beam | 42.2 kg/m |
 | Applied moment, anticlockwise | 0 kN·m |
 | Moment position | 3 m |
 | Young's modulus E | 210 GPa |
@@ -113,23 +118,68 @@ Reactions, shear, moment and deflection for four common supports.
 
 | Quantity | Formula | Result |
 |---|---|---|
-| Left reaction | R = K·u − F | 28.333 kN |
-| Right reaction | R = K·u − F | 21.667 kN |
-| Largest shear, x = 0 m | V(x) from equilibrium | 28.333 kN |
-| Largest moment, x = 2 m | M(x) from equilibrium | 46.667 kN·m |
-| Largest bending stress | σ = M·(h/2) / I | 83.772 MPa |
-| Largest deflection, x = 2.88 m | EI·v'''' = −w | -9.198 mm |
+| Left reaction | R = K·u − F | 29.575 kN |
+| Right reaction | R = K·u − F | 22.908 kN |
+| Largest shear, x = 0 m | V(x) from equilibrium | 29.575 kN |
+| Largest moment, x = 2 m | M(x) from equilibrium | 48.322 kN·m |
+| Largest bending stress | σ = M·(h/2) / I | 86.744 MPa |
+| Largest deflection, x = 2.88 m | EI·v'''' = −w | -9.5951 mm |
+| Own weight of the beam | m·g·L | 2.483 kN |
 
 ### Checks
 
-- **PASS** Bending strength: 83.8 MPa against 160 MPa
-- **PASS** Deflection: 9.20 mm against L/300 = 20.00 mm
+- **PASS** Bending strength: 86.7 MPa against 160 MPa
+- **PASS** Deflection: 9.60 mm against L/300 = 20.00 mm
 
 ### Assumptions and notes
 
 - Slender beam (no shear deformation), constant section, small deflections. Sagging moment is positive.
 
 Reference: Euler-Bernoulli beam theory; Hibbeler, Mechanics of Materials.
+
+## Long beam
+
+![Long beam](long-beam.png)
+
+Put as many supports and loads as you want on one beam, line by line.
+
+### Inputs
+
+| Input | Value |
+|---|---|
+| Model | # support x   or   fixed x      [m]<br>support 0<br>support 5<br>support 11<br># load x force                  [kN]<br>load 8 30<br># spread from to force          [kN/m]<br>spread 0 5 12  |
+| Length | 11 m |
+| Own weight of the beam | 42.2 kg/m |
+| Young's modulus E | 210 GPa |
+| Second moment of area I | 8356 cm⁴ |
+| Section depth h | 300 mm |
+| Allowable stress | 160 MPa |
+| Deflection limit, span divided by | 300  |
+
+### Calculation
+
+| Quantity | Formula | Result |
+|---|---|---|
+| Reaction at x = 0 m | R = K·u − F | 23.623 kN |
+| Reaction at x = 5 m | R = K·u − F | 60.864 kN |
+| Reaction at x = 11 m | R = K·u − F | 10.065 kN |
+| Own weight of the beam | m·g·L | 4.5522 kN |
+| Largest shear, x = 5 m | V(x) from equilibrium | -38.446 kN |
+| Largest moment, x = 5 m | M(x) from equilibrium | -37.058 kN·m |
+| Largest bending stress | σ = M·(h/2) / I | 66.524 MPa |
+| Largest deflection, x = 8.33 m | EI·v'''' = −w | -3.429 mm |
+
+### Checks
+
+- **PASS** Bending strength: 66.5 MPa against 160 MPa
+- **PASS** Deflection: 3.43 mm between x = 5 m and x = 11 m, limit 20.00 mm
+- **PASS** Beam stays on its supports: every support pushes up
+
+### Assumptions and notes
+
+- Slender beam (no shear deformation), constant section, small deflections. Sagging moment is positive. The supports do not sink.
+
+Reference: Euler-Bernoulli beam theory; Hibbeler, Structural Analysis.
 
 ## Momentum and impact
 

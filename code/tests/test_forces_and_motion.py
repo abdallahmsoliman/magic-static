@@ -106,3 +106,54 @@ def test_vibration_at_resonance_amplitude():
 def test_bad_number_message():
     with pytest.raises(InputError, match="not a number"):
         CALCS["Beam"].run(length="six")
+
+
+def long_beam(model, length=10.0):
+    return statics.solve_long_beam(statics.parse_beam(model, length), length, EI)
+
+
+def test_two_equal_spans_match_the_textbook():
+    _, _, _, _, bend, reactions = long_beam("support 0\nsupport 5\nsupport 10\nspread 0 10 8")
+    assert [r[1] for r in reactions] == pytest.approx([3/8*8e3*5, 10/8*8e3*5, 3/8*8e3*5], rel=1e-6)
+    assert bend.min() == pytest.approx(-8e3 * 25 / 8, rel=1e-6)
+
+
+def test_three_equal_spans_match_the_textbook():
+    _, _, _, _, bend, reactions = long_beam("support 0\nsupport 3\nsupport 6\nsupport 9\nspread 0 9 10", 9.0)
+    assert [r[1] / 30e3 for r in reactions] == pytest.approx([0.4, 1.1, 1.1, 0.4], rel=1e-6)
+    assert bend.min() == pytest.approx(-0.1 * 10e3 * 9, rel=1e-6)
+
+
+@pytest.mark.parametrize("old,new", [("Simply supported", "support 0\nsupport 6"), ("Cantilever (fixed left)", "fixed 0"),
+                                     ("Fixed both ends", "fixed 0\nfixed 6"), ("Propped (fixed left)", "fixed 0\nsupport 6")])
+def test_both_beam_tools_agree(old, new):
+    a = statics.solve_beam(old, L, EI, P, 2, W, 0, 3)
+    b = long_beam(new + "\nload 2 20\nspread 0 6 5", L)
+    assert abs(a[1]).max() == pytest.approx(abs(b[1]).max(), rel=1e-4)
+    assert a[4].max() == pytest.approx(b[4].max(), rel=1e-4, abs=1) and a[4].min() == pytest.approx(b[4].min(), rel=1e-4, abs=1)
+
+
+def test_long_beam_is_in_balance():
+    _, _, _, shear, bend, reactions = long_beam("support 1\nfixed 4\nsupport 9\nload 0 7\nload 6 30\nspread 2 7 12\nspread 5 10 4")
+    assert sum(r[1] for r in reactions) == pytest.approx(7e3 + 30e3 + 60e3 + 20e3)
+    assert shear[-1] == pytest.approx(0, abs=0.01) and bend[-1] == pytest.approx(0, abs=0.1)
+
+
+def test_support_that_is_pulled_up_is_reported():
+    r = CALCS["Long beam"].run(model="support 0\nsupport 5\nsupport 11\nload 9 80", own=0)
+    assert not {c.name: c.ok for c in r.checks}["Beam stays on its supports"]
+
+
+@pytest.mark.parametrize("model", ["support 2", "support 0\nsupport 12", "support 0\nsupport 5\nspread 4 2 1", "support 0\nsupport 0", "hold 3", "support a", "load 3"])
+def test_bad_long_beam_is_refused(model):
+    with pytest.raises(InputError):
+        CALCS["Long beam"].run(model=model)
+
+
+def test_own_weight_is_the_real_weight():
+    light, heavy = (CALCS["Bridge truss"].run(load=0, density=d).data["reactions"] for d in (0.001, 7850))
+    t = statics.bridge_truss("Pratt", 24, 4, 6, 0)
+    weight = 7850 * 60e-4 * statics.G * sum(math.dist(t.nodes[a], t.nodes[b]) for a, b in t.members)
+    assert sum(r[1] for r in light.values()) < 1 and sum(r[1] for r in heavy.values()) == pytest.approx(weight)
+    beam = CALCS["Beam"].run(point=0, w=0, own=100).data["reactions"]
+    assert sum(v for i, v in beam.items() if i % 2 == 0) == pytest.approx(600 * statics.G)

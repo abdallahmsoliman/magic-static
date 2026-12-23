@@ -4,7 +4,7 @@
 
 **For anyone who needs to know if a bridge or a machine part will hold.**
 
-![The home screen of Magic Static with its fourteen tools](assets/home.png)
+![The home screen of Magic Static with its fifteen tools](assets/home.png)
 
 **Status:** Working software.
 
@@ -22,6 +22,9 @@ Put a load on a bridge, a beam or a machine part. Magic Static shows where the f
 - Paste real stresses from a sensor, and get the life of the part
 - Check press fits and welds
 - See the formula behind every result
+- Put as many supports as you want on one beam
+- Count the own weight of a beam or a bridge
+- Save a case and open it again
 - Use it in English or in Arabic
 
 ## Start it
@@ -44,6 +47,7 @@ python app.py
 | [Bridge truss](assets/worked-examples.md#bridge-truss) | Size a Pratt, Howe or Warren bridge truss under a deck load and see which members pull and which push. |
 | [Custom truss](assets/worked-examples.md#custom-truss) | Describe any plane truss line by line. Statically indeterminate trusses work too. |
 | [Beam](assets/worked-examples.md#beam) | Reactions, shear, moment and deflection for four common supports. |
+| [Long beam](assets/worked-examples.md#long-beam) | Put as many supports and loads as you want on one beam, line by line. |
 | [Momentum and impact](assets/worked-examples.md#momentum-and-impact) | Two bodies collide on a line. Find speeds, impulse and lost energy. |
 | [Projectile with drag](assets/worked-examples.md#projectile-with-drag) | Compare the textbook parabola with a flight that includes air resistance. |
 | [Block on an incline](assets/worked-examples.md#block-on-an-incline) | Static and kinetic friction with a force along the slope. |
@@ -67,7 +71,7 @@ The idea, the design and the rest of the code are mine.
 
 ## How I checked it
 
-81 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
+101 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
 
 To run the tests yourself:
 
@@ -77,7 +81,7 @@ pytest
 
 ## What is missing
 
-It is for flat structures with small movements, and it does not add the weight of the structure itself. The weld check follows an older Italian method, not Eurocode 3.
+It is for flat structures with small movements, and the supports do not sink. The weld check follows an older Italian method, not Eurocode 3.
 
 This is a learning tool. Do not use it as the only check of a real structure or machine.
 
@@ -89,6 +93,8 @@ This is a learning tool. Do not use it as the only check of a real structure or 
 - Trusses use the direct stiffness method, so statically indeterminate structures work as well as textbook ones.
 - You can describe your own truss line by line: nodes, members, supports, loads. The app refuses a mechanism and says why.
 - Beams use Euler-Bernoulli finite elements for deflection, and equilibrium for shear and moment.
+- A long beam can have any number of supports. Two and three equal spans give the textbook answers.
+- The own weight of a truss is put on its nodes, half of every member at each end.
 - Column buckling compares Euler, yield and the secant formula. Crack growth integrates the Paris law and checks leak-before-break.
 - A real load history is cut into cycles by rainflow counting, and every cycle adds its damage.
 - Fatigue handles load blocks with Goodman mean stress and Miner damage. Press fits are checked for slip and for stress.
@@ -107,13 +113,23 @@ support B rollerx
 load C 0 -20        # node, Fx, Fy in kN
 ```
 
+### Describe a long beam
+
+```
+support 0           # place in metres
+fixed 5
+support 11
+load 8 30           # place, kN downward
+spread 0 5 12       # from, to, kN/m downward
+```
+
 ### Tests in detail
 
 Truss forces are compared with the method of joints and the method of sections, beams with standard formulas, and impacts with momentum and energy conservation. Closed-form crack life is compared with numerical integration, and press-fit pressure with the solid-shaft formula.
 
 ### Limits in detail
 
-Linear elastic, small deflections, plane structures, no self-weight. You carry forces from one tool to the next by hand. The weld check follows the old Italian CNR 10011 method, not Eurocode 3.
+Linear elastic, small deflections, plane structures. You carry forces from one tool to the next by hand. The weld check follows the old Italian CNR 10011 method, not Eurocode 3.
 
 ### Files
 
@@ -159,6 +175,9 @@ Linear elastic, small deflections, plane structures, no self-weight. You carry f
 - ألصق إجهادات حقيقية من حساس واحصل على عمر القطعة
 - افحص التركيب بالضغط واللحام
 - شاهد المعادلة وراء كل نتيجة
+- ضع ما تشاء من الارتكازات على كمرة واحدة
+- احسب الوزن الذاتي للكمرة أو الجسر
+- احفظ الحالة وافتحها مرة أخرى
 - استخدمه بالإنجليزية أو بالعربية
 
 </div>
