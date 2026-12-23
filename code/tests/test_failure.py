@@ -1,5 +1,6 @@
 import math
 
+import numpy as np
 import pytest
 from matplotlib.figure import Figure
 from scipy.integrate import quad
@@ -87,3 +88,23 @@ def test_weld_pure_longitudinal_shear():
     d = CALCS["Fillet weld"].run(leg=10 * math.sqrt(2), length=100, normal=0, along=200, across=0, moment=0).data
     assert d["throat"] == pytest.approx(10)
     assert d["eq"] == pytest.approx(100)
+
+
+def test_a_simple_history_is_the_same_as_a_load_block():
+    calcs = {c.name: c for c in md.CALCULATORS}
+    wave = " ".join("150 -30" for _ in range(40)) + " 150"
+    counted = calcs["Real load history"].run(signal=wave, target=0)
+    block = calcs["Notch fatigue and Miner"].run(blocks="90 60 40", target=0)
+    assert counted.data["damage"] == pytest.approx(block.data["damage"], rel=0.01)
+
+
+def test_a_small_wave_on_a_big_one_gives_both_cycles():
+    r = {c.name: c for c in md.CALCULATORS}["Real load history"].run(signal="0 200 80 120 0 200 80 120 0", target=0)
+    ranges = sorted(set(np.round(2 * r.data["amplitude"]).astype(int)))
+    assert ranges == [40, 200]
+
+
+@pytest.mark.parametrize("signal", ["1 2", "5 5 5 5", "0 abc 3", "0 5000 0 5000 0"])
+def test_strange_histories_are_explained(signal):
+    with pytest.raises(InputError):
+        {c.name: c for c in md.CALCULATORS}["Real load history"].run(signal=signal)

@@ -2,4 +2,5 @@ numpy>=2.0
 scipy>=1.13
 matplotlib>=3.9
 PySide6-Essentials>=6.7
+fatpack>=0.8
 pytest>=8

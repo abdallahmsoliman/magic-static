@@ -4,7 +4,7 @@
 
 **For anyone who needs to know if a bridge or a machine part will hold.**
 
-![The home screen of Magic Static with its thirteen tools](assets/home.png)
+![The home screen of Magic Static with its fourteen tools](assets/home.png)
 
 **Status:** Working software.
 
@@ -19,6 +19,7 @@ Put a load on a bridge, a beam or a machine part. Magic Static shows where the f
 - Find the forces in a bridge, or in your own truss
 - See how much a beam bends
 - Check for buckling, cracks and fatigue
+- Paste real stresses from a sensor, and get the life of the part
 - Check press fits and welds
 - See the formula behind every result
 
@@ -49,13 +50,23 @@ python app.py
 | [Column buckling](assets/worked-examples.md#column-buckling) | Find whether a column buckles or yields first, with or without an off-centre load. |
 | [Crack growth life](assets/worked-examples.md#crack-growth-life) | Critical crack size, leak-before-break and remaining life with the Paris law. |
 | [Notch fatigue and Miner](assets/worked-examples.md#notch-fatigue-and-miner) | Life of a notched part under a sequence of load blocks. |
+| [Real load history](assets/worked-examples.md#real-load-history) | Paste stresses from a sensor or a simulation. Find the cycles in them, and the life of the part. |
 | [Multiaxial fatigue, Sines](assets/worked-examples.md#multiaxial-fatigue-sines) | Infinite-life check for a three-axis stress state. |
 | [Press fit](assets/worked-examples.md#press-fit) | Torque capacity and stresses of a hub shrunk on a shaft. |
 | [Fillet weld](assets/worked-examples.md#fillet-weld) | Two parallel fillet welds under tension, shear and in-plane bending. |
 
+## Built on
+
+This project stands on open source work. Thank you to the people who made it.
+
+- [fatpack](https://github.com/Gunnstein/fatpack) (ISC licence): it finds the load cycles in a real stress history.
+- [NumPy](https://github.com/numpy/numpy) and [SciPy](https://github.com/scipy/scipy) (BSD licence): the numbers. [Matplotlib](https://github.com/matplotlib/matplotlib) draws the pictures.
+
+The idea, the design and the rest of the code are mine.
+
 ## How I checked it
 
-45 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
+52 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
 
 To run the tests yourself:
 
@@ -78,6 +89,7 @@ This is a learning tool. Do not use it as the only check of a real structure or 
 - You can describe your own truss line by line: nodes, members, supports, loads. The app refuses a mechanism and says why.
 - Beams use Euler-Bernoulli finite elements for deflection, and equilibrium for shear and moment.
 - Column buckling compares Euler, yield and the secant formula. Crack growth integrates the Paris law and checks leak-before-break.
+- A real load history is cut into cycles by rainflow counting, and every cycle adds its damage.
 - Fatigue handles load blocks with Goodman mean stress and Miner damage. Press fits are checked for slip and for stress.
 
 ### Describe your own truss

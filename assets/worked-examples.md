@@ -409,6 +409,48 @@ Life of a notched part under a sequence of load blocks.
 
 Reference: Basquin, Goodman and Palmgren-Miner; Dowling.
 
+## Real load history
+
+![Real load history](real-load-history.png)
+
+Paste stresses from a sensor or a simulation. Find the cycles in them, and the life of the part.
+
+### Inputs
+
+| Input | Value |
+|---|---|
+| Stress history, in MPa | 0 110 20 160 -40 90 10 180 -60 70 0 130 -20 60 0 150 30 100 0  |
+| Stress concentration K_t | 1.8  |
+| Notch sensitivity q | 0.85  |
+| Ultimate strength S_u | 700 MPa |
+| Basquin constant A | 1300 MPa |
+| Basquin exponent b | -0.1  |
+| Endurance limit, 0 for none | 0 MPa |
+| Length of the history | 1 hours |
+| Target life | 1000 hours |
+
+### Calculation
+
+| Quantity | Formula | Result |
+|---|---|---|
+| Cycles in the history | rainflow counting | 9 |
+| Largest stress range | Δσ of the biggest cycle | 240 MPa |
+| Fatigue notch factor | K_f = 1 + q·(K_t − 1) | 1.68 |
+| Damage of one history | D = Σ 1/Nᵢ | 2.3236e-08 |
+| Part of the worst cycle | its damage / D | 84.817 % |
+| Histories to failure | 1 / D | 4.3036e+07 |
+| Life | histories × length | 4.3036e+07 hours |
+
+### Checks
+
+- **PASS** Life target: 4.304e+07 hours against 1000
+
+### Assumptions and notes
+
+- The history repeats again and again. Basquin curve, Goodman mean-stress correction and linear Palmgren-Miner damage. Cycles are counted with fatpack.
+
+Reference: Rainflow counting (fatpack), Basquin, Goodman and Palmgren-Miner.
+
 ## Multiaxial fatigue, Sines
 
 ![Multiaxial fatigue, Sines](multiaxial-fatigue-sines.png)

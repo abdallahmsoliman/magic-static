@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 
+import fatpack
 import numpy as np
 from scipy.optimize import brentq
 
@@ -131,6 +132,57 @@ def blocks_from(text):
     if not out:
         raise InputError("Enter at least one load block.")
     return out
+
+
+def history(signal, kt, q, su, a, b, endurance, repeat, target):
+    """Rainflow counting with fatpack, then the same damage rule as for the load blocks."""
+    try:
+        values = np.array([float(v) for v in signal.replace(",", " ").replace(";", " ").split()])
+    except ValueError:
+        raise InputError("Write the stress values one after the other, for example 0 120 -30 90.") from None
+    if not 3 <= len(values) <= 200_000 or not np.all(np.isfinite(values)):
+        raise InputError("Write at least 3 stress values, and not more than 200 000.")
+    if np.ptp(values) == 0:
+        raise InputError("The stress never changes, so there is no fatigue.")
+    # Start and end at the highest value: the history repeats, so every range closes to a full cycle.
+    top = int(np.argmax(values))
+    values = np.concatenate([values[top:], values[:top + 1]])
+    turns, _ = fatpack.find_reversals(values, k=512)
+    cycles, rest = fatpack.find_rainflow_cycles(turns)
+    joined = fatpack.concatenate_reversals(rest, rest)
+    more, _ = fatpack.find_rainflow_cycles(joined)
+    pairs = np.array([c for c in (cycles, more) if len(c)] and np.concatenate([c for c in (cycles, more) if len(c)]))
+    if not len(pairs):
+        raise InputError("No complete cycle was found. Write a longer history.")
+    amplitude, mean = np.abs(np.diff(pairs, axis=1)[:, 0]) / 2, pairs.mean(axis=1)
+    kf = 1 + q * (kt - 1)
+    if kf * amplitude.max() + max(values.max(), 0) >= su:
+        raise InputError("The peak stress reaches the ultimate strength. This is static failure, not fatigue.")
+    eq = kf * amplitude / (1 - np.maximum(mean, 0) / su)
+    damage = np.where(eq <= endurance, 0, 1 / (eq / a)**(1 / b))
+    total, worst = float(damage.sum()), int(np.argmax(damage))
+    lives = math.inf if total == 0 else 1 / total
+    r = Result(data={"damage": total, "amplitude": amplitude, "mean": mean, "lives": lives})
+    r.step("Cycles in the history", "rainflow counting", float(len(pairs)))
+    r.step("Largest stress range", "Δσ of the biggest cycle", 2 * float(amplitude.max()), "MPa")
+    r.step("Fatigue notch factor", "K_f = 1 + q·(K_t − 1)", kf)
+    r.step("Damage of one history", "D = Σ 1/Nᵢ", total)
+    r.step("Part of the worst cycle", "its damage / D", 100 * float(damage[worst]) / total if total else 0.0, "%")
+    r.step("Histories to failure", "1 / D", "unlimited" if total == 0 else lives)
+    r.step("Life", "histories × length", "unlimited" if total == 0 else lives * repeat, "" if total == 0 else "hours")
+    r.check("Life target", lives * repeat >= target, f"{lives * repeat:.4g} hours against {target:g}")
+    r.notes.append("The history repeats again and again. Basquin curve, Goodman mean-stress correction and linear Palmgren-Miner damage. Cycles are counted with fatpack.")
+
+    def plot(fig):
+        left, right = fig.subplots(1, 2)
+        left.plot(values, color=BLUE, lw=1.2)
+        left.set(xlabel="Point of the history", ylabel="Stress [MPa]")
+        right.scatter(mean, 2 * amplitude, s=12 + 160 * damage / (damage.max() or 1), color=RED, alpha=0.6)
+        right.set(xlabel="Mean stress [MPa]", ylabel="Range [MPa]", title="Big dots do the damage")
+        for ax in (left, right):
+            ax.grid(alpha=0.25)
+    r.plot = plot
+    return r
 
 
 def miner(blocks, kt, q, su, a, b, endurance, target):
@@ -301,6 +353,12 @@ CALCULATORS = [
                 F("su", "Ultimate strength S_u", "MPa", 700, above=0), F("a", "Basquin constant A", "MPa", 1300, above=0),
                 F("b", "Basquin exponent b", "", -0.1, minimum=-1, maximum=-0.01), F("endurance", "Endurance limit, 0 for none", "MPa", 0, minimum=0),
                 F("target", "Target sequences", "", 50, minimum=0)), miner, "Basquin, Goodman and Palmgren-Miner; Dowling."),
+    Calculator("Real load history", "Fatigue", "Paste stresses from a sensor or a simulation. Find the cycles in them, and the life of the part.",
+               (F("signal", "Stress history, in MPa", default="0 110 20 160 -40 90 10 180 -60 70 0 130 -20 60 0 150 30 100 0", kind="text"),
+                F("kt", "Stress concentration K_t", "", 1.8, minimum=1), F("q", "Notch sensitivity q", "", 0.85, minimum=0, maximum=1),
+                F("su", "Ultimate strength S_u", "MPa", 700, above=0), F("a", "Basquin constant A", "MPa", 1300, above=0),
+                F("b", "Basquin exponent b", "", -0.1, minimum=-1, maximum=-0.01), F("endurance", "Endurance limit, 0 for none", "MPa", 0, minimum=0),
+                F("repeat", "Length of the history", "hours", 1, above=0), F("target", "Target life", "hours", 1000, minimum=0)), history, "Rainflow counting (fatpack), Basquin, Goodman and Palmgren-Miner."),
     Calculator("Multiaxial fatigue, Sines", "Fatigue", "Infinite-life check for a three-axis stress state.",
                (F("a1", "Amplitude σ₁,a", "MPa", 120), F("a2", "Amplitude σ₂,a", "MPa", 60), F("a3", "Amplitude σ₃,a", "MPa", 0),
                 F("m1", "Mean σ₁,m", "MPa", 100), F("m2", "Mean σ₂,m", "MPa", 50), F("m3", "Mean σ₃,m", "MPa", 0),
