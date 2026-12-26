@@ -1,6 +1,6 @@
 # Magic Static
 
-[![Tests](https://github.com/EdroSoli/magic-static/actions/workflows/tests.yml/badge.svg)](https://github.com/EdroSoli/magic-static/actions/workflows/tests.yml)
+[![Tests](https://github.com/abdallahmsoliman/magic-static/actions/workflows/tests.yml/badge.svg)](https://github.com/abdallahmsoliman/magic-static/actions/workflows/tests.yml)
 
 **For anyone who needs to know if a bridge or a machine part will hold.**
 
@@ -32,7 +32,7 @@ Put a load on a bridge, a beam or a machine part. Magic Static shows where the f
 You need Python 3.12 or newer. On Windows:
 
 ```
-git clone https://github.com/EdroSoli/magic-static.git
+git clone https://github.com/abdallahmsoliman/magic-static.git
 cd magic-static/code
 python -m venv .venv
 .venv\Scripts\activate
@@ -186,4 +186,4 @@ Linear elastic, small deflections, plane structures. You carry forces from one t
 
 MIT, see [LICENSE](LICENSE).
 
-Made by [Abdallah Soliman](https://edrosoli.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
+Made by [Abdallah Soliman](https://abdallahmsoliman.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
