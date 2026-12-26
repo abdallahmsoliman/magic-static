@@ -44,21 +44,30 @@ python app.py
 
 | Tool | Use it to |
 |---|---|
-| [Bridge truss](assets/worked-examples.md#bridge-truss) | Size a Pratt, Howe or Warren bridge truss under a deck load and see which members pull and which push. |
-| [Custom truss](assets/worked-examples.md#custom-truss) | Describe any plane truss line by line. Statically indeterminate trusses work too. |
-| [Beam](assets/worked-examples.md#beam) | Reactions, shear, moment and deflection for four common supports. |
-| [Long beam](assets/worked-examples.md#long-beam) | Put as many supports and loads as you want on one beam, line by line. |
-| [Momentum and impact](assets/worked-examples.md#momentum-and-impact) | Two bodies collide on a line. Find speeds, impulse and lost energy. |
-| [Projectile with drag](assets/worked-examples.md#projectile-with-drag) | Compare the textbook parabola with a flight that includes air resistance. |
-| [Block on an incline](assets/worked-examples.md#block-on-an-incline) | Static and kinetic friction with a force along the slope. |
-| [Vibration, one mass](assets/worked-examples.md#vibration-one-mass) | Free and forced response of a mass, spring and damper. |
-| [Column buckling](assets/worked-examples.md#column-buckling) | Find whether a column buckles or yields first, with or without an off-centre load. |
-| [Crack growth life](assets/worked-examples.md#crack-growth-life) | Critical crack size, leak-before-break and remaining life with the Paris law. |
-| [Notch fatigue and Miner](assets/worked-examples.md#notch-fatigue-and-miner) | Life of a notched part under a sequence of load blocks. |
-| [Real load history](assets/worked-examples.md#real-load-history) | Paste stresses from a sensor or a simulation. Find the cycles in them, and the life of the part. |
-| [Multiaxial fatigue, Sines](assets/worked-examples.md#multiaxial-fatigue-sines) | Infinite-life check for a three-axis stress state. |
-| [Press fit](assets/worked-examples.md#press-fit) | Torque capacity and stresses of a hub shrunk on a shaft. |
-| [Fillet weld](assets/worked-examples.md#fillet-weld) | Two parallel fillet welds under tension, shear and in-plane bending. |
+| [Bridge truss](docs/worked-examples.md#bridge-truss) | Size a Pratt, Howe or Warren bridge truss under a deck load and see which members pull and which push. |
+| [Custom truss](docs/worked-examples.md#custom-truss) | Describe any plane truss line by line. Statically indeterminate trusses work too. |
+| [Beam](docs/worked-examples.md#beam) | Reactions, shear, moment and deflection for four common supports. |
+| [Long beam](docs/worked-examples.md#long-beam) | Put as many supports and loads as you want on one beam, line by line. |
+| [Momentum and impact](docs/worked-examples.md#momentum-and-impact) | Two bodies collide on a line. Find speeds, impulse and lost energy. |
+| [Projectile with drag](docs/worked-examples.md#projectile-with-drag) | Compare the textbook parabola with a flight that includes air resistance. |
+| [Block on an incline](docs/worked-examples.md#block-on-an-incline) | Static and kinetic friction with a force along the slope. |
+| [Vibration, one mass](docs/worked-examples.md#vibration-one-mass) | Free and forced response of a mass, spring and damper. |
+| [Column buckling](docs/worked-examples.md#column-buckling) | Find whether a column buckles or yields first, with or without an off-centre load. |
+| [Crack growth life](docs/worked-examples.md#crack-growth-life) | Critical crack size, leak-before-break and remaining life with the Paris law. |
+| [Notch fatigue and Miner](docs/worked-examples.md#notch-fatigue-and-miner) | Life of a notched part under a sequence of load blocks. |
+| [Real load history](docs/worked-examples.md#real-load-history) | Paste stresses from a sensor or a simulation. Find the cycles in them, and the life of the part. |
+| [Multiaxial fatigue, Sines](docs/worked-examples.md#multiaxial-fatigue-sines) | Infinite-life check for a three-axis stress state. |
+| [Press fit](docs/worked-examples.md#press-fit) | Torque capacity and stresses of a hub shrunk on a shaft. |
+| [Fillet weld](docs/worked-examples.md#fillet-weld) | Two parallel fillet welds under tension, shear and in-plane bending. |
+
+## In this repository
+
+| Folder | What is inside |
+|---|---|
+| [code](code/) | The app |
+| [tests](tests/) | The automatic tests |
+| [docs](docs/) | Worked examples with pictures |
+| [assets](assets/) | The pictures |
 
 ## Built on
 
@@ -73,10 +82,11 @@ The idea, the design and the rest of the code are mine.
 
 101 automatic tests pass. The results are compared with textbook formulas and with a second way of calculating.
 
-To run the tests yourself:
+To run the tests yourself, go back to the main folder:
 
 ```
-pytest
+cd ..
+pytest tests
 ```
 
 ## What is missing
@@ -140,8 +150,9 @@ Linear elastic, small deflections, plane structures. You carry forces from one t
 | `code/failure.py` | buckling, cracks, fatigue, press fit and weld |
 | `code/arabic.py` | the Arabic words |
 | `code/calcsheet/` | shared inputs, checks, reports and window |
-| `code/tests/` | tests |
-| `assets/` | screenshots and worked examples |
+| `tests/` | tests |
+| `docs/` | worked examples |
+| `assets/` | screenshots |
 
 ### References
 

@@ -4,7 +4,7 @@ Each calculator run with its starting values. The app's **Export report** button
 
 ## Bridge truss
 
-![Bridge truss](bridge-truss.png)
+![Bridge truss](../assets/bridge-truss.png)
 
 Size a Pratt, Howe or Warren bridge truss under a deck load and see which members pull and which push.
 
@@ -50,7 +50,7 @@ Reference: Direct stiffness method; Hibbeler, Structural Analysis.
 
 ## Custom truss
 
-![Custom truss](custom-truss.png)
+![Custom truss](../assets/custom-truss.png)
 
 Describe any plane truss line by line. Statically indeterminate trusses work too.
 
@@ -92,7 +92,7 @@ Reference: Direct stiffness method; Hibbeler, Structural Analysis.
 
 ## Beam
 
-![Beam](beam.png)
+![Beam](../assets/beam.png)
 
 Reactions, shear, moment and deflection for four common supports.
 
@@ -139,7 +139,7 @@ Reference: Euler-Bernoulli beam theory; Hibbeler, Mechanics of Materials.
 
 ## Long beam
 
-![Long beam](long-beam.png)
+![Long beam](../assets/long-beam.png)
 
 Put as many supports and loads as you want on one beam, line by line.
 
@@ -183,7 +183,7 @@ Reference: Euler-Bernoulli beam theory; Hibbeler, Structural Analysis.
 
 ## Momentum and impact
 
-![Momentum and impact](momentum-and-impact.png)
+![Momentum and impact](../assets/momentum-and-impact.png)
 
 Two bodies collide on a line. Find speeds, impulse and lost energy.
 
@@ -221,7 +221,7 @@ Reference: Hibbeler, Engineering Mechanics: Dynamics, impulse and momentum.
 
 ## Projectile with drag
 
-![Projectile with drag](projectile-with-drag.png)
+![Projectile with drag](../assets/projectile-with-drag.png)
 
 Compare the textbook parabola with a flight that includes air resistance.
 
@@ -256,7 +256,7 @@ Reference: Newton's second law with quadratic drag.
 
 ## Block on an incline
 
-![Block on an incline](block-on-an-incline.png)
+![Block on an incline](../assets/block-on-an-incline.png)
 
 Static and kinetic friction with a force along the slope.
 
@@ -292,7 +292,7 @@ Reference: Coulomb friction.
 
 ## Vibration, one mass
 
-![Vibration, one mass](vibration-one-mass.png)
+![Vibration, one mass](../assets/vibration-one-mass.png)
 
 Free and forced response of a mass, spring and damper.
 
@@ -332,7 +332,7 @@ Reference: Linear vibration of one-degree-of-freedom systems.
 
 ## Column buckling
 
-![Column buckling](column-buckling.png)
+![Column buckling](../assets/column-buckling.png)
 
 Find whether a column buckles or yields first, with or without an off-centre load.
 
@@ -374,7 +374,7 @@ Reference: Euler and secant column formulas.
 
 ## Crack growth life
 
-![Crack growth life](crack-growth-life.png)
+![Crack growth life](../assets/crack-growth-life.png)
 
 Critical crack size, leak-before-break and remaining life with the Paris law.
 
@@ -418,7 +418,7 @@ Reference: Linear elastic fracture mechanics; Dowling, Mechanical Behavior of Ma
 
 ## Notch fatigue and Miner
 
-![Notch fatigue and Miner](notch-fatigue-and-miner.png)
+![Notch fatigue and Miner](../assets/notch-fatigue-and-miner.png)
 
 Life of a notched part under a sequence of load blocks.
 
@@ -461,7 +461,7 @@ Reference: Basquin, Goodman and Palmgren-Miner; Dowling.
 
 ## Real load history
 
-![Real load history](real-load-history.png)
+![Real load history](../assets/real-load-history.png)
 
 Paste stresses from a sensor or a simulation. Find the cycles in them, and the life of the part.
 
@@ -503,7 +503,7 @@ Reference: Rainflow counting (fatpack), Basquin, Goodman and Palmgren-Miner.
 
 ## Multiaxial fatigue, Sines
 
-![Multiaxial fatigue, Sines](multiaxial-fatigue-sines.png)
+![Multiaxial fatigue, Sines](../assets/multiaxial-fatigue-sines.png)
 
 Infinite-life check for a three-axis stress state.
 
@@ -542,7 +542,7 @@ Reference: Sines criterion.
 
 ## Press fit
 
-![Press fit](press-fit.png)
+![Press fit](../assets/press-fit.png)
 
 Torque capacity and stresses of a hub shrunk on a shaft.
 
@@ -592,7 +592,7 @@ Reference: Lamé thick-cylinder theory.
 
 ## Fillet weld
 
-![Fillet weld](fillet-weld.png)
+![Fillet weld](../assets/fillet-weld.png)
 
 Two parallel fillet welds under tension, shear and in-plane bending.
 
